@@ -13,6 +13,8 @@ A native Windows utility for reducing unwanted brightness shifts on LG UltraGear
 
 [Full install guide and checksums →](docs/install.md)
 
+<img width="613" height="618" alt="Screenshot of the LG UltraGear Dimming Fix app" src="https://github.com/user-attachments/assets/f7b28ed5-3f57-43b6-926d-8a5202c3ab7c" />
+
 ## Why it helps
 
 Some displays change brightness even when the room lighting and your brightness setting stay the same. That's distracting when reading, writing, or switching between windows. A tuned ICC profile can make those shifts less noticeable, especially in SDR. It doesn't flash firmware or guarantee that every dimming mechanism will stop.
