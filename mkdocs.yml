@@ -57,14 +57,21 @@ nav:
   - Start here:
       - Overview: index.md
       - Why it helps: why.md
+      - Compare solutions: comparison.md
       - Download & install: install.md
       - Screenshots: screenshots.md
   - Guides:
       - Profiles & monitor controls: profiles.md
       - Troubleshooting & rollback: troubleshoot.md
   - Reference:
-      - CLI commands: cli.md
-      - Configuration: configuration.md
+      - CLI:
+          - Command overview: cli.md
+          - Install, service & diagnostics: cli/operations.md
+          - Config, automation & backups: cli/automation.md
+          - ICC profiles & DDC/CI: cli/profiles.md
+      - Configuration:
+          - Profile & service settings: configuration.md
+          - Automation & guardrails: automation.md
       - Architecture: architecture.md
   - Project:
       - FAQ & earlier versions: faq.md
