@@ -37,6 +37,15 @@ For persistent reapplication, choose the full install instead:
 
 Use `--pattern "YOUR MODEL"` with `detect` and `install` to narrow the match before applying. Confirm which displays the pattern finds. `--service-only` leaves the profile installation to you and is not the recommended first run.
 
+## Manual ICC installation
+
+You can associate an existing `.icc` or `.icm` file without using the app's install command. The release ZIP does not include a prebuilt ICC profile. If you want to generate one without installing it, use [`icc from-toml`](cli.md#icc-commands).
+
+1. Press **Win+R**, enter `colorcpl`, and select the intended monitor on the **Devices** tab.
+2. Note the profile currently selected, then check **Use my settings for this device** if needed.
+3. Choose **Add → Browse**, select the profile, then choose **Set as Default Profile**. Windows may ask for administrator approval when adding it to the system color store.
+4. To undo the change, restore the former default on the same display. This route does not install auto-reapply, so check the association again after reconnecting.
+
 ## Verify the download
 
 On the [release page](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest), expand **Assets** and compare the SHA-256 beside your exact download with the output below:
