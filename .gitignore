@@ -5,3 +5,7 @@ dist/
 /target
 /target-tmp
 /target-codex-ci
+
+# Local documentation build
+/site/
+/.cache/

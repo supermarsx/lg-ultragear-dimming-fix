@@ -1,0 +1,51 @@
+site_name: LG UltraGear Dimming Fix
+site_description: Install, tune and troubleshoot the Windows display profile utility.
+site_url: https://supermarsx.github.io/lg-ultragear-dimming-fix/
+repo_url: https://github.com/supermarsx/lg-ultragear-dimming-fix
+repo_name: supermarsx/lg-ultragear-dimming-fix
+strict: true
+exclude_docs: |
+  /AUTO-REAPPLY-GUIDE.md
+  /INSTALLATION-GUIDE.md
+  /SOLUTION-SUMMARY.md
+  /license.md
+theme:
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light theme
+    - scheme: default
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark theme
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+extra_css:
+  - assets/docs.css
+nav:
+  - Overview: index.md
+  - Download & install: install.md
+  - CLI reference: cli.md
+  - Profiles & monitor controls: profiles.md
+  - Troubleshooting & rollback: troubleshoot.md
+  - Build from source: build.md

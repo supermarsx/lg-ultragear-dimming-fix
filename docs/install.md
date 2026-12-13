@@ -1,0 +1,52 @@
+# Download & install
+
+Use x64 Windows 10 or 11. The current release is an x86-64 build. The downloads below are the official release assets, not a separate Windows installer. Installation of the profile or Windows service requires administrator rights.
+
+[**Standalone EXE**](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.exe){ .md-button .md-button--primary }
+[**ZIP archive**](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.zip){ .md-button }
+
+| Download | What it is |
+| --- | --- |
+| `lg-ultragear-dimming-fix.exe` | Runs the interactive menu and can install the profile and service itself. |
+| `lg-ultragear-dimming-fix.zip` | Extract first. Contains the same EXE, README, license and version file. It does not contain a prebuilt ICC profile. |
+| MSI / separate Setup EXE | Not provided by the current release. The legacy scripts aren't needed. |
+
+## Interactive installation
+
+1. Note the monitor's existing default profile in **Color Management** (`colorcpl`) so you can restore it later.
+2. Run the downloaded EXE, or extract the ZIP and open the EXE inside. Approve Windows elevation only if you trust the download.
+3. Choose **Detect monitors** first in a multi-monitor setup. Choose **Install profile only** to try the color change without a background service, or **Install (profile + service)** to keep it reapplied across supported Windows display and session events.
+
+## PowerShell installation
+
+From the folder containing the EXE, use PowerShell. These are separate options, not a sequence to run all at once.
+
+```powershell
+.\lg-ultragear-dimming-fix.exe detect
+.\lg-ultragear-dimming-fix.exe --dry-run install --profile-only
+.\lg-ultragear-dimming-fix.exe install --profile-only
+```
+
+For persistent reapplication, choose the full install instead:
+
+```powershell
+.\lg-ultragear-dimming-fix.exe install
+.\lg-ultragear-dimming-fix.exe service status
+.\lg-ultragear-dimming-fix.exe probe
+```
+
+Use `--pattern "YOUR MODEL"` with `detect` and `install` to narrow the match before applying. Confirm which displays the pattern finds. `--service-only` leaves the profile installation to you and is not the recommended first run.
+
+## Verify the download
+
+On the [release page](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest), expand **Assets** and compare the SHA-256 beside your exact download with the output below:
+
+```powershell
+Get-FileHash .\lg-ultragear-dimming-fix.exe -Algorithm SHA256
+```
+
+For the ZIP, substitute its filename. If the hashes differ, don't run it. A match verifies that the file agrees with the published asset, not who authored it.
+
+## Update or remove
+
+Before changing a working setup, record the active Windows color profile and back up your config using [the bundle command](cli.md#configuration-and-bundles). See [rollback](troubleshoot.md#uninstall-and-restore) for the differences between removing the service, removing the profile, and a full uninstall.
