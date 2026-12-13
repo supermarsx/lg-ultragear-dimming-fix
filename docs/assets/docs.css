@@ -6,3 +6,39 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.md-typeset .docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: .9rem 0 1.4rem;
+}
+.md-typeset .docs-actions .md-button { margin: 0; }
+.md-typeset button.docs-search { cursor: pointer; font: inherit; }
+.md-typeset button.docs-search[hidden] { display: none; }
+.md-nav--primary .md-nav__item--section > label { letter-spacing: .025em; }
+.md-sidebar--secondary .md-nav__title { letter-spacing: .015em; }
+@media screen and (max-width: 76.234em) {
+  .md-header nav > label[for="__drawer"],
+  .md-header nav > label[for="__search"] {
+    flex-direction: column;
+    gap: .05rem;
+    min-width: 2rem;
+    justify-content: center;
+  }
+  .md-header nav > label[for="__drawer"] > .md-visually-hidden,
+  .md-header nav > label[for="__search"] > .md-visually-hidden {
+    clip: auto;
+    clip-path: none;
+    height: auto;
+    width: auto;
+    position: static;
+    margin: 0;
+    font-size: .53rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+.md-header .md-logo img, .md-nav .md-logo img { border-radius: .24rem; }

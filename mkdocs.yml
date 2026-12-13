@@ -2,7 +2,8 @@ site_name: LG UltraGear Dimming Fix
 site_description: Install, tune and troubleshoot the Windows display profile utility.
 site_url: https://supermarsx.github.io/lg-ultragear-dimming-fix/
 repo_url: https://github.com/supermarsx/lg-ultragear-dimming-fix
-repo_name: supermarsx/lg-ultragear-dimming-fix
+repo_name: GitHub repository
+edit_uri: edit/main/docs/
 strict: true
 exclude_docs: |
   /AUTO-REAPPLY-GUIDE.md
@@ -10,12 +11,20 @@ exclude_docs: |
   /SOLUTION-SUMMARY.md
   /license.md
 theme:
+  logo: assets/app-icon.png
+  favicon: assets/app-icon.png
   font: false
   features:
     - navigation.sections
+    - navigation.expand
+    - navigation.path
     - navigation.top
+    - navigation.footer
+    - toc.follow
     - search.suggest
+    - search.highlight
     - content.code.copy
+    - content.action.edit
   palette:
     - scheme: slate
       primary: deep purple
@@ -42,14 +51,21 @@ markdown_extensions:
   - pymdownx.superfences
 extra_css:
   - assets/docs.css
+extra_javascript:
+  - assets/docs.js
 nav:
-  - Overview: index.md
-  - Why it helps: why.md
-  - Download & install: install.md
-  - CLI reference: cli.md
-  - Profiles & monitor controls: profiles.md
-  - Configuration reference: configuration.md
-  - How it works: architecture.md
-  - Troubleshooting & rollback: troubleshoot.md
-  - FAQ & earlier versions: faq.md
-  - Build from source: build.md
+  - Start here:
+      - Overview: index.md
+      - Why it helps: why.md
+      - Download & install: install.md
+      - Screenshots: screenshots.md
+  - Guides:
+      - Profiles & monitor controls: profiles.md
+      - Troubleshooting & rollback: troubleshoot.md
+  - Reference:
+      - CLI commands: cli.md
+      - Configuration: configuration.md
+      - Architecture: architecture.md
+  - Project:
+      - FAQ & earlier versions: faq.md
+      - Build from source: build.md

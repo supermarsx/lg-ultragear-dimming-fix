@@ -3,8 +3,14 @@
 A native Windows utility for LG UltraGear displays that applies an ICC profile and can reapply it when Windows loses the association.
 { .lead }
 
+<div class="docs-actions" markdown>
+
 [Download latest release](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest){ .md-button .md-button--primary }
 [Install guide](install.md){ .md-button }
+[Screenshots](screenshots.md){ .md-button }
+<button id="search-docs" class="md-button docs-search" type="button" aria-haspopup="dialog" hidden>Search the docs</button>
+
+</div>
 
 The app can help with unwanted brightness shifts, particularly in SDR. Results depend on the display model, picture mode and firmware. See [why dimming happens](why.md) for what to compare. It changes Windows color settings; it does not flash your monitor or promise to disable every firmware dimming behavior.
 
