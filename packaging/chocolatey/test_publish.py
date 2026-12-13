@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from publish import ASSET, BASE, GITHUB, ID, catalog, outputs, require_monotonic
+from publish import ASSET, BASE, GITHUB, ID, bind_verified_msi, catalog, outputs, require_monotonic
 
 
 def release(tag="26.9"):
@@ -19,6 +19,16 @@ def release(tag="26.9"):
             "browser_download_url": f"{GITHUB}/releases/download/{tag}/{ASSET}",
         }],
     }
+
+
+PRODUCT_CODE = "{0B0BDB13-6C18-4EC3-B06B-35DB73796504}"
+
+
+def validated(package):
+    return {"packages": [{"moniker": ID, "version": "26.0.9", "installers": [{
+        "url": package["url"], "sha256": package["sha256"].upper(), "type": "msi",
+        "scope": "machine", "architecture": "x64", "productCode": PRODUCT_CODE,
+    }]}]}
 
 
 class ChocolateyFeedTests(unittest.TestCase):
@@ -55,37 +65,51 @@ class ChocolateyFeedTests(unittest.TestCase):
                 require_monotonic(prior, next_package)
 
     def test_deterministic_exact_msi_and_no_state_mutation(self):
-        metadata = catalog(release())
+        base = catalog(release())
+        metadata = bind_verified_msi(base, validated(base))
         data = outputs(metadata)
         self.assertEqual(data, outputs(metadata))
-        with zipfile.ZipFile(io.BytesIO(data[f"flat/{ID}/26.0.9/{ID}.26.0.9.nupkg"])) as z:
+        with zipfile.ZipFile(io.BytesIO(data[f"flat/{ID}/26.0.9.1/{ID}.26.0.9.1.nupkg"])) as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(len(z.namelist()), 5)
             self.assertIn(b"manifest", z.read("_rels/.rels"))
             spec = ET.fromstring(z.read(f"{ID}.nuspec"))
-            self.assertEqual(spec.findtext(".//{*}version"), "26.0.9")
+            self.assertEqual(spec.findtext(".//{*}version"), "26.0.9.1")
             self.assertEqual(spec.findtext(".//{*}id"), ID)
             install = z.read("tools/chocolateyInstall.ps1")
             uninstall = z.read("tools/chocolateyUninstall.ps1")
             self.assertIn(metadata["url"].encode(), install)
             self.assertIn(b"a" * 64, install)
             self.assertIn(b"AMD64", install)
+            self.assertNotIn(b"ComObject", install)
+            self.assertIn(PRODUCT_CODE.encode(), uninstall)
+            self.assertNotIn(b"{{", uninstall)
             self.assertNotIn(b"{{", install)
             self.assertIn(b"/x $productCode /qn /norestart", uninstall)
             self.assertNotIn(b"Get-UninstallRegistryKey", uninstall)
             self.assertNotIn(b"Stop-Service", install + uninstall)
             self.assertNotIn(b"ProgramData", install + uninstall)
 
+    def test_validated_msi_must_match_exact_release(self):
+        package = catalog(release())
+        for field, value in [("productCode", "not-a-guid"), ("sha256", "0" * 64),
+                             ("url", "https://example.com/other.msi"), ("scope", "user")]:
+            candidate = validated(package)
+            candidate["packages"][0]["installers"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                bind_verified_msi(package, candidate)
+
     def test_index_routes_resolve_and_note_machine_scope(self):
-        feed = outputs(catalog(release()))
+        package = catalog(release())
+        feed = outputs(bind_verified_msi(package, validated(package)))
         self.assertEqual(json.loads(feed["package.json"])["scope"], "machine")
         index = json.loads(feed["index.json"])
         for resource in index["resources"]:
             self.assertTrue(resource["@id"].startswith(BASE))
-        pkg = json.loads(feed[f"registration/{ID}/26.0.9.json"])["packageContent"]
+        pkg = json.loads(feed[f"registration/{ID}/26.0.9.1.json"])["packageContent"]
         self.assertIn(pkg.removeprefix(BASE), feed)
         flat = json.loads(feed[f"flat/{ID}/index.json"])
-        self.assertEqual(flat["versions"], ["26.0.9"])
+        self.assertEqual(flat["versions"], ["26.0.9.1"])
 
 
 if __name__ == "__main__":

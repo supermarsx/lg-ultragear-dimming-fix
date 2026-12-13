@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidatePattern('^[0-9]+\.0\.[0-9]+$')][string]$Version,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9]+\.0\.[0-9]+(?:\.[1-9][0-9]*)?$')][string]$Version,
     [Parameter(Mandatory)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$PackageDigest
 )
 

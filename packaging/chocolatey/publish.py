@@ -21,6 +21,8 @@ TITLE = "LG UltraGear Dimming Fix"
 DESCRIPTION = "Native Windows ICC profile utility for LG UltraGear monitors."
 PUBLISHER = "supermarsx"
 LAST_PRE_MSI_RELEASE = (26, 8)
+PACKAGE_REVISIONS = {"26.9": 1}
+PRODUCT_CODE = re.compile(r"\{[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}\}")
 TYPES = """<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -92,8 +94,30 @@ def catalog(release):
     if (not digest or asset.get("browser_download_url") != url or asset.get("state") != "uploaded"
             or not isinstance(asset.get("size"), int) or asset["size"] <= 0):
         raise ValueError("Missing or unverifiable stable MSI")
-    return {"id": ID, "version": f"{major}.0.{revision}", "tag": tag, "published": published,
+    msi_version = f"{major}.0.{revision}"
+    revision_number = PACKAGE_REVISIONS.get(tag, 0)
+    version = f"{msi_version}.{revision_number}" if revision_number else msi_version
+    return {"id": ID, "version": version, "tag": tag, "published": published,
             "architecture": "x64", "scope": "machine", "url": url, "sha256": digest[1]}
+
+
+def bind_verified_msi(package, verified_catalog):
+    """Use only the exact MSI inspected and hash-checked in this Pages build."""
+    packages = verified_catalog["packages"]
+    if len(packages) != 1:
+        raise ValueError("Expected exactly one validated MSI in the WinGet catalog")
+    candidate = packages[0]
+    version = ".".join(package["version"].split(".")[:3])
+    installers = candidate["installers"]
+    if candidate["moniker"] != ID or candidate["version"] != version or len(installers) != 1:
+        raise ValueError("Validated MSI version or identity differs from Chocolatey release")
+    installer = installers[0]
+    code = installer["productCode"]
+    if (installer["url"] != package["url"] or installer["sha256"].lower() != package["sha256"]
+            or installer["architecture"] != "x64" or installer["scope"] != "machine"
+            or installer["type"] != "msi" or not PRODUCT_CODE.fullmatch(code)):
+        raise ValueError("Validated MSI does not match the Chocolatey release")
+    return package | {"product_code": code}
 
 
 def json_bytes(value):
@@ -170,7 +194,11 @@ def outputs(package):
     spec = nuspec(ver)
     install = ROOT.joinpath("chocolateyInstall.ps1.in").read_text(encoding="utf-8") \
         .replace("{{URL}}", package["url"]).replace("{{SHA256}}", package["sha256"])
-    uninstall = ROOT.joinpath("chocolateyUninstall.ps1").read_text(encoding="utf-8")
+    code = package["product_code"]
+    if not PRODUCT_CODE.fullmatch(code):
+        raise ValueError("Invalid MSI ProductCode")
+    uninstall = ROOT.joinpath("chocolateyUninstall.ps1").read_text(encoding="utf-8") \
+        .replace("{{PRODUCT_CODE}}", code)
     result = {path: json_bytes(data) for path, data in feed.items()}
     result[f"flat/{ID}/{ver}/{ID}.nuspec"] = spec
     result[rel_pkg] = pack(spec, install, uninstall)
@@ -181,6 +209,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--fixture", type=Path, help="Local copy of GitHub release JSON")
+    parser.add_argument("--verified-msi-catalog", type=Path, help="Local output from the WinGet MSI verification step")
     args = parser.parse_args()
     try:
         release = json.loads(args.fixture.read_text(encoding="utf-8")) if args.fixture else get_release()
@@ -193,6 +222,9 @@ def main():
         if package is None:
             print("No Chocolatey feed yet: the latest stable release predates the MSI.")
             return
+        if args.verified_msi_catalog is None:
+            raise ValueError("MSI product identity must be verified before producing Chocolatey packages")
+        package = bind_verified_msi(package, json.loads(args.verified_msi_catalog.read_text(encoding="utf-8")))
         generated = outputs(package)
         for path, data in generated.items():
             dest = args.out / path

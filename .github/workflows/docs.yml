@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           out=site/package-feed/chocolatey
-          python3 packaging/chocolatey/publish.py --out "$out"
+          python3 packaging/chocolatey/publish.py --out "$out" --verified-msi-catalog site/package-feed/winget/catalog.json
           if [[ -f "$out/package.json" ]]; then
             id=$(jq -er .id "$out/package.json")
             version=$(jq -er .version "$out/package.json")
