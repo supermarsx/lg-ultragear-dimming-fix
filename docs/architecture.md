@@ -1,6 +1,6 @@
 # How it works
 
-The current release is one native Rust executable. The interactive menu and CLI share the same implementation. No separate scripting runtime is needed to run the release.
+The current release is one native Rust executable. The interactive menu and CLI share the same implementation. No separate scripting runtime is needed to run the release. The optional distribution MSI installs the same executable and a Start Menu shortcut; profile and service setup still happens inside the app.
 
 ## Components
 

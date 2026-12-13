@@ -107,9 +107,21 @@ jobs:
       - name: Rust cache
         uses: Swatinem/rust-cache@v2
 
+      - name: Install pinned WiX CLI
+        shell: pwsh
+        run: |
+          $toolDir = Join-Path $env:RUNNER_TEMP 'lg-wix'
+          dotnet tool install wix --version 5.0.2 --tool-path $toolDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $toolDir | Out-File -FilePath $env:GITHUB_PATH -Append
+
       - name: Build and package
         shell: pwsh
         run: ./scripts/package.ps1
+
+      - name: Verify native MSI install and uninstall
+        shell: pwsh
+        run: ./scripts/test-msi.ps1
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -118,7 +130,9 @@ jobs:
           path: |
             dist/lg-ultragear-dimming-fix.zip
             dist/lg-ultragear-dimming-fix.exe
+            dist/lg-ultragear-dimming-fix.msi
             dist/VERSION
+            dist/SHA256SUMS.txt
 
   # =========================================================================
   # RELEASE - Auto bump VERSION + tag + GitHub release (main/master only)
@@ -168,33 +182,32 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           Write-Host "Release version: $version"
 
-      - name: Commit, tag, and push
+      - name: Install Rust toolchain for the versioned release
         if: steps.stale.outputs.is_stale != 'true'
-        id: tag
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        if: steps.stale.outputs.is_stale != 'true'
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install pinned WiX CLI
+        if: steps.stale.outputs.is_stale != 'true'
         shell: pwsh
-        env:
-          VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          git show-ref --verify --quiet "refs/tags/$env:VERSION"
-          if ($LASTEXITCODE -eq 0) {
-            throw "Tag $env:VERSION already exists."
-          }
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add VERSION
-          git commit -m "chore(release): v$env:VERSION [skip ci]"
-          git tag "$env:VERSION"
-          git push origin "HEAD:$env:GITHUB_REF_NAME"
-          git push origin "$env:VERSION"
-
-          $releaseSha = (git rev-parse HEAD).Trim()
-          "release_sha=$releaseSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $toolDir = Join-Path $env:RUNNER_TEMP 'lg-wix'
+          dotnet tool install wix --version 5.0.2 --tool-path $toolDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $toolDir | Out-File -FilePath $env:GITHUB_PATH -Append
 
       - name: Build and package release artifacts
         if: steps.stale.outputs.is_stale != 'true'
         shell: pwsh
         run: ./scripts/package.ps1
+
+      - name: Verify native MSI install and uninstall
+        if: steps.stale.outputs.is_stale != 'true'
+        shell: pwsh
+        run: ./scripts/test-msi.ps1
 
       - name: Generate release notes
         if: steps.stale.outputs.is_stale != 'true'
@@ -227,6 +240,33 @@ jobs:
             $changes
           ) | Set-Content -Path $notesPath -Encoding UTF8
 
+      - name: Push the tested release commit and tag atomically
+        if: steps.stale.outputs.is_stale != 'true'
+        id: tag
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git show-ref --verify --quiet "refs/tags/$env:VERSION"
+          if ($LASTEXITCODE -eq 0) {
+            throw "Tag $env:VERSION already exists."
+          }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add VERSION
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git commit -m "chore(release): v$env:VERSION [skip ci]"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git tag "$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push --atomic origin "HEAD:refs/heads/$env:GITHUB_REF_NAME" "refs/tags/$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $releaseSha = (git rev-parse HEAD).Trim()
+          "release_sha=$releaseSha" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
       - name: Publish GitHub release
         if: steps.stale.outputs.is_stale != 'true'
         uses: softprops/action-gh-release@v2
@@ -235,7 +275,10 @@ jobs:
           target_commitish: ${{ steps.tag.outputs.release_sha }}
           name: v${{ steps.bump.outputs.version }}
           body_path: dist/release-notes.md
+          fail_on_unmatched_files: true
           files: |
             dist/lg-ultragear-dimming-fix.zip
             dist/lg-ultragear-dimming-fix.exe
+            dist/lg-ultragear-dimming-fix.msi
             dist/VERSION
+            dist/SHA256SUMS.txt

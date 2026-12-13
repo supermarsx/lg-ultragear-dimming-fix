@@ -22,7 +22,7 @@ Yes: stop the service if present and put back the original Windows association. 
 
 ## Do I need scripts, an MSI or a prebuilt ICC?
 
-No. Use the current standalone EXE or extract it from the ZIP. It contains the installer menu and generates profiles; there is no separate MSI or Setup EXE. The older batch and PowerShell installation helpers are archival, not required. The optional README quick-install command is just a downloader for the same native EXE.
+No. Use the current standalone EXE or extract it from the ZIP. It contains the installer menu and generates profiles. An MSI in Release assets is an alternative way to install the launcher machine-wide; it does not apply the profile or service. Older releases only have an EXE and ZIP. The older batch and PowerShell installation helpers are archival, not required. The optional README quick-install command is just a downloader for the same native EXE.
 
 ## Earlier versions and credits
 

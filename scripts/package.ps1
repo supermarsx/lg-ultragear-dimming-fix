@@ -4,7 +4,7 @@
     Build a release binary and create the distribution package.
 .DESCRIPTION
     Builds in release mode, copies the binary and supporting files to
-    dist/, and creates a zip archive ready for GitHub Releases.
+    dist/, and creates a ZIP, an x64 MSI, and SHA256SUMS.txt. Requires WiX CLI.
     Mirrors the CI packaging step exactly.
 .PARAMETER SkipBuild
     Skip the cargo build step (use an existing release binary).
@@ -64,6 +64,10 @@ try {
         "$dist\VERSION"
     )
     Compress-Archive -Path $items -DestinationPath $zipPath -CompressionLevel Optimal
+
+    # Finish all assets before recording their digests.
+    & "$PSScriptRoot/package-msi.ps1"
+    & "$PSScriptRoot/checksums.ps1"
 
     # --- Summary -------------------------------------------------------------
     $binSize = (Get-Item "$dist\$binaryName.exe").Length

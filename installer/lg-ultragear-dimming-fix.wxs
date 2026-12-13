@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="LG UltraGear Dimming Fix"
+           Manufacturer="supermarsx"
+           Version="$(var.MsiVersion)"
+           UpgradeCode="05CBC89B-AFFA-41E2-85FC-BBDF6BD66C39"
+           Scope="perMachine">
+    <SummaryInformation Description="Native Windows ICC profile utility" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of LG UltraGear Dimming Fix is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon" SourceFile="crates\lg-cli\assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/supermarsx/lg-ultragear-dimming-fix" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="LG UltraGear Dimming Fix">
+        <Component Id="App" Guid="5DC6A1D5-80E9-456D-BE04-A8BB95DD0257" Bitness="always64">
+          <File Id="AppExe" Source="$(var.PayloadDir)\lg-ultragear-dimming-fix.exe" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenu" Guid="A213591B-87E6-4ACD-B9BB-CA59E9B043FE" Bitness="always64">
+        <Shortcut Id="LaunchApp" Name="LG UltraGear Dimming Fix" Target="[#AppExe]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon"
+                  Description="Open the LG UltraGear Dimming Fix menu" />
+        <RegistryValue Root="HKLM" Key="Software\supermarsx\LG UltraGear Dimming Fix\MSI"
+                       Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Application" Title="LG UltraGear Dimming Fix" Level="1">
+      <ComponentRef Id="App" />
+      <ComponentRef Id="StartMenu" />
+    </Feature>
+  </Package>
+</Wix>

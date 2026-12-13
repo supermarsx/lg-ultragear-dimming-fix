@@ -25,7 +25,7 @@ The [script](install.ps1) checks the released EXE's SHA-256 and opens the instal
 2. Run the EXE and choose **Detect monitors**. If you have more than one display, confirm which one the tool matches.
 3. Choose **Install profile only** to try it without a service, or **Install (profile + service)** to keep the fix reapplied. Installation needs administrator rights.
 
-[Full install guide and checksums →](docs/install.md)
+[Full install guide, MSI, and checksums →](docs/install.md)
 
 <img width="613" height="618" alt="Screenshot of the LG UltraGear Dimming Fix app" src="https://github.com/user-attachments/assets/f7b28ed5-3f57-43b6-926d-8a5202c3ab7c" />
 
@@ -105,7 +105,7 @@ It can. A profile changes how Windows and color-managed apps represent color and
 <details>
 <summary><strong>Is there an MSI? Can I undo the change?</strong></summary>
 
-The current release has a self-installing EXE and a ZIP, not a separate MSI. You can remove the service, remove the profile, or do a full uninstall and restore your previous Windows profile. [See the rollback steps](docs/troubleshoot.md#uninstall-and-restore).
+The release offers the standalone EXE and ZIP. Where available, the MSI installs the launcher and Start Menu shortcut without changing your display or installing the service. You can remove the service, remove the profile, or do a full uninstall and restore your previous Windows profile. [See the rollback steps](docs/troubleshoot.md#uninstall-and-restore).
 
 </details>
 
