@@ -668,7 +668,7 @@ fn evaluate_app_rule_decision(cfg: &app_state::AppRulesConfig) -> Option<Automat
     if rules.is_empty() {
         return None;
     }
-    rules.sort_by(|a, b| b.priority.cmp(&a.priority));
+    rules.sort_by_key(|rule| std::cmp::Reverse(rule.priority));
     let processes = running_process_names();
     if processes.is_empty() {
         return None;

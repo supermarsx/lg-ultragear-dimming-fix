@@ -27,15 +27,7 @@ fn generated_icm_size() -> usize {
 /// Get the path to the built binary.
 fn binary_path() -> std::path::PathBuf {
     enable_no_flicker_test_mode();
-    let mut path = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf();
-    path.push("lg-ultragear-dimming-fix.exe");
-    path
+    std::path::PathBuf::from(env!("CARGO_BIN_EXE_lg-ultragear-dimming-fix"))
 }
 
 /// Run binary with args and return (stdout, stderr, success).

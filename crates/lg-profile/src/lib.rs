@@ -2208,7 +2208,7 @@ fn collect_icc_tag_details(raw: &RawProfile) -> Vec<IccTagDetail> {
             }
         })
         .collect::<Vec<_>>();
-    details.sort_by(|a, b| a.signature_u32.cmp(&b.signature_u32));
+    details.sort_by_key(|detail| detail.signature_u32);
     details
 }
 

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="816" role="img">
+<title>ICC STUDIO in LG UltraGear Dimming Fix</title>
+<rect width="100%" height="100%" fill="#0c0c0c" rx="8"/>
+<g font-family="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace" font-size="15" xml:space="preserve">
+<text x="12" y="27" fill="#00ffff">╔═════════════════════ LG UltraGear Auto-Dimming Fix ══════════════════════╗</text>
+<text x="12" y="45" fill="#00ffff">║ </text>
+<text x="30" y="45" fill="#7f7f7f">  Version 0.0.26.8  │  github.com/supermarsx/lg-ultragear-dimming-fix   </text>
+<text x="678" y="45" fill="#00ffff"> ║</text>
+<text x="12" y="63" fill="#00cdcd">╟──────────────────────────────────────────────────────────────────────────╢</text>
+<text x="12" y="81" fill="#00ffff">║ </text>
+<text x="678" y="81" fill="#00ffff"> ║</text>
+<text x="12" y="99" fill="#00ffff">║ </text>
+<text x="30" y="99" fill="#00cdcd">┌─ CURRENT STATUS ───────────────────────────────────────────────────┐  </text>
+<text x="678" y="99" fill="#00ffff"> ║</text>
+<text x="12" y="117" fill="#00ffff">║ </text>
+<text x="30" y="117" fill="#e5e5e5">  Color Profile: </text>
+<text x="183" y="117" fill="#ff0000">○ Not Installed                                        </text>
+<text x="678" y="117" fill="#00ffff"> ║</text>
+<text x="12" y="135" fill="#00ffff">║ </text>
+<text x="30" y="135" fill="#e5e5e5">  Service:       </text>
+<text x="183" y="135" fill="#ff0000">○ Not Installed                                        </text>
+<text x="678" y="135" fill="#00ffff"> ║</text>
+<text x="12" y="153" fill="#00ffff">║ </text>
+<text x="30" y="153" fill="#e5e5e5">  LG UltraGear:  </text>
+<text x="183" y="153" fill="#ff0000">○ None detected                                        </text>
+<text x="678" y="153" fill="#00ffff"> ║</text>
+<text x="12" y="171" fill="#00ffff">║ </text>
+<text x="30" y="171" fill="#e5e5e5">  HDR Mode:      </text>
+<text x="183" y="171" fill="#ffff00">○ Disabled                                             </text>
+<text x="678" y="171" fill="#00ffff"> ║</text>
+<text x="12" y="189" fill="#00ffff">║ </text>
+<text x="30" y="189" fill="#e5e5e5">  SDR Mode:      </text>
+<text x="183" y="189" fill="#00ff00">● Enabled                                              </text>
+<text x="678" y="189" fill="#00ffff"> ║</text>
+<text x="12" y="207" fill="#00ffff">║ </text>
+<text x="30" y="207" fill="#00cdcd">└──────────────────────────────────────────────────────────────────────┘</text>
+<text x="678" y="207" fill="#00ffff"> ║</text>
+<text x="12" y="225" fill="#00ffff">║ </text>
+<text x="678" y="225" fill="#00ffff"> ║</text>
+<text x="12" y="243" fill="#00cdcd">╟─────────────────────────────── ICC STUDIO ───────────────────────────────╢</text>
+<text x="12" y="261" fill="#00ffff">║ </text>
+<text x="678" y="261" fill="#00ffff"> ║</text>
+<text x="12" y="279" fill="#00ffff">║   PRESET + CORE                                                          ║</text>
+<text x="12" y="297" fill="#00ffff">║   </text>
+<text x="48" y="297" fill="#ffff00">[1]</text>
+<text x="75" y="297" fill="#ffffff"> Active ICC Preset: gamma22                                        </text>
+<text x="678" y="297" fill="#00ffff"> ║</text>
+<text x="12" y="315" fill="#00ffff">║   </text>
+<text x="48" y="315" fill="#ffff00">[2]</text>
+<text x="75" y="315" fill="#ffffff"> Tuning Preset: anti_dim_balanced                                  </text>
+<text x="678" y="315" fill="#00ffff"> ║</text>
+<text x="12" y="333" fill="#00ffff">║   </text>
+<text x="48" y="333" fill="#ffff00">[3] </text>
+<text x="84" y="333" fill="#00ff00">[ON ]</text>
+<text x="129" y="333" fill="#ffffff"> Overlay Manual Overrides                                    </text>
+<text x="678" y="333" fill="#00ffff"> ║</text>
+<text x="12" y="351" fill="#00ffff">║   </text>
+<text x="48" y="351" fill="#ffff00">[4]</text>
+<text x="75" y="351" fill="#ffffff"> Gamma: 2.050                                                      </text>
+<text x="678" y="351" fill="#00ffff"> ║</text>
+<text x="12" y="369" fill="#00ffff">║   </text>
+<text x="48" y="369" fill="#ffff00">[5]</text>
+<text x="75" y="369" fill="#ffffff"> Luminance cd/m^2: 120.0                                           </text>
+<text x="678" y="369" fill="#00ffff"> ║</text>
+<text x="12" y="387" fill="#00ffff">║ </text>
+<text x="678" y="387" fill="#00ffff"> ║</text>
+<text x="12" y="405" fill="#00ffff">║   PROFILE STRATEGY                                                       ║</text>
+<text x="12" y="423" fill="#00ffff">║   </text>
+<text x="48" y="423" fill="#ffff00">[6] </text>
+<text x="84" y="423" fill="#00ff00">[ON ]</text>
+<text x="129" y="423" fill="#ffffff"> Generate Specialized gamma22/gamma24                        </text>
+<text x="678" y="423" fill="#00ffff"> ║</text>
+<text x="12" y="441" fill="#00ffff">║   </text>
+<text x="48" y="441" fill="#ffff00">[7] </text>
+<text x="84" y="441" fill="#00ff00">[ON ]</text>
+<text x="129" y="441" fill="#ffffff"> Per-Monitor Profiles                                        </text>
+<text x="678" y="441" fill="#00ffff"> ║</text>
+<text x="12" y="459" fill="#00ffff">║   </text>
+<text x="48" y="459" fill="#ffff00">[8]</text>
+<text x="75" y="459" fill="#ffffff"> Next Page -&gt; Manual Curve Tuning                                  </text>
+<text x="678" y="459" fill="#00ffff"> ║</text>
+<text x="12" y="477" fill="#00ffff">║   </text>
+<text x="48" y="477" fill="#ffff00">[9]</text>
+<text x="75" y="477" fill="#ffffff"> Next Page -&gt; ICC Tags (Page 1)                                    </text>
+<text x="678" y="477" fill="#00ffff"> ║</text>
+<text x="12" y="495" fill="#00ffff">║   </text>
+<text x="48" y="495" fill="#ffff00">[A]</text>
+<text x="75" y="495" fill="#ffffff"> Generate + Apply Optimized ICC Now                                </text>
+<text x="678" y="495" fill="#00ffff"> ║</text>
+<text x="12" y="513" fill="#00ffff">║   </text>
+<text x="48" y="513" fill="#ffff00">[B]</text>
+<text x="75" y="513" fill="#ffffff"> Guided Reader Calibration Wizard                                  </text>
+<text x="678" y="513" fill="#00ffff"> ║</text>
+<text x="12" y="531" fill="#00ffff">║   </text>
+<text x="48" y="531" fill="#ffff00">[C]</text>
+<text x="75" y="531" fill="#ffffff"> Profile Snapshots (Save/Restore/Diff)                             </text>
+<text x="678" y="531" fill="#00ffff"> ║</text>
+<text x="12" y="549" fill="#00ffff">║   </text>
+<text x="48" y="549" fill="#ffff00">[D]</text>
+<text x="75" y="549" fill="#ffffff"> A/B Compare Toggle (Current vs Baseline)                          </text>
+<text x="678" y="549" fill="#00ffff"> ║</text>
+<text x="12" y="567" fill="#00ffff">║   </text>
+<text x="48" y="567" fill="#ffff00">[E]</text>
+<text x="75" y="567" fill="#ffffff"> Open Color Management (ColorCPL)                                  </text>
+<text x="678" y="567" fill="#00ffff"> ║</text>
+<text x="12" y="585" fill="#00ffff">║   </text>
+<text x="48" y="585" fill="#ffff00">[F] </text>
+<text x="84" y="585" fill="#7f7f7f">[OFF]</text>
+<text x="129" y="585" fill="#ffffff"> Auto Apply On Parameter Change                              </text>
+<text x="678" y="585" fill="#00ffff"> ║</text>
+<text x="12" y="603" fill="#00ffff">║   </text>
+<text x="48" y="603" fill="#ffff00">[R]</text>
+<text x="75" y="603" fill="#ffffff"> Reload ICC settings from disk                                     </text>
+<text x="678" y="603" fill="#00ffff"> ║</text>
+<text x="12" y="621" fill="#00ffff">║   </text>
+<text x="48" y="621" fill="#ffff00">[S]</text>
+<text x="75" y="621" fill="#ffffff"> Save ICC settings to config.toml                                  </text>
+<text x="678" y="621" fill="#00ffff"> ║</text>
+<text x="12" y="639" fill="#00ffff">║ </text>
+<text x="678" y="639" fill="#00ffff"> ║</text>
+<text x="12" y="657" fill="#00ffff">║ </text>
+<text x="30" y="657" fill="#00ff00">  ICC Studio state: saved                                               </text>
+<text x="678" y="657" fill="#00ffff"> ║</text>
+<text x="12" y="675" fill="#00ffff">║ </text>
+<text x="678" y="675" fill="#00ffff"> ║</text>
+<text x="12" y="693" fill="#00ffff">║   NAVIGATION                                                             ║</text>
+<text x="12" y="711" fill="#00ffff">║   </text>
+<text x="48" y="711" fill="#ffff00">[Z]</text>
+<text x="75" y="711" fill="#ffffff"> Back to Main Menu                                                 </text>
+<text x="678" y="711" fill="#00ffff"> ║</text>
+<text x="12" y="729" fill="#00ffff">║   </text>
+<text x="48" y="729" fill="#ff0000">[Q]</text>
+<text x="75" y="729" fill="#7f7f7f"> Quit                                                              </text>
+<text x="678" y="729" fill="#00ffff"> ║</text>
+<text x="12" y="747" fill="#00ffff">║ </text>
+<text x="678" y="747" fill="#00ffff"> ║</text>
+<text x="12" y="765" fill="#00ffff">╚══════════════════════════════════════════════════════════════════════════╝</text>
+<text x="12" y="801" fill="#ffffff">  Select option:</text>
+</g>
+</svg>
