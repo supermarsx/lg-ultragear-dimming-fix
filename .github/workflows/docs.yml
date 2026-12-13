@@ -22,6 +22,7 @@ jobs:
       pages: read
     outputs:
       source: ${{ steps.pages.outputs.source }}
+      artifact_name: ${{ steps.bundle.outputs.name }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -33,9 +34,13 @@ jobs:
           cache-dependency-path: .github/docs-requirements.txt
       - run: python -m pip install -r .github/docs-requirements.txt
       - run: zensical build --strict --clean
+      - name: Name this attempt's artifact
+        id: bundle
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
+          name: ${{ steps.bundle.outputs.name }}
           path: site
       - name: Read the current GitHub Pages source
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -69,3 +74,5 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deploy
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
