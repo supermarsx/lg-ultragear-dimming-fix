@@ -123,4 +123,8 @@ The original LG 27GS60QC-B color profile was created by [StuffAround](https://gi
 
 </details>
 
+## Enjoying the fix?
+
+If it helped, give the repo a star and share the love with a friend whose monitor keeps dimming.
+
 Not affiliated with LG.
