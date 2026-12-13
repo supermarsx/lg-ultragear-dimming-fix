@@ -1,0 +1,63 @@
+name: Refresh Scoop bucket
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '39 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scoop-bucket
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'supermarsx/lg-ultragear-dimming-fix' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+         github.event.workflow_run.event == 'push' &&
+         github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Never execute from the triggering run's artifacts or commit.
+          ref: main
+      - name: Verify the updater and refresh from the latest stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s packaging/scoop
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" | python3 packaging/scoop/refresh.py
+      - name: Publish the manifest without triggering a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path=bucket/lg-ultragear-dimming-fix.json
+          if git diff --quiet -- "$path"; then
+            exit 0
+          fi
+          # A new push's CI can be active even if an older CI just finished.
+          # Don't move main past a release job which is still building its tag.
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&per_page=1" --jq '.workflow_runs[0].status')" != "completed" ]; then
+            echo "Main CI is active; a successful CI or the next schedule will retry."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$path"
+          git commit -m 'chore(scoop): refresh stable manifest [skip ci]'
+          git push origin HEAD:refs/heads/main

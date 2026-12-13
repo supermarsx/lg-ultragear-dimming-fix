@@ -4,12 +4,15 @@ Use x64 Windows 10 or 11. The current release is an x86-64 build. Use the offici
 
 [**Standalone EXE**](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.exe){ .md-button .md-button--primary }
 [**ZIP archive**](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.zip){ .md-button }
+[**MSI installer (x64)**](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.msi){ .md-button }
 
 | Download | What it is |
 | --- | --- |
 | `lg-ultragear-dimming-fix.exe` | Runs the interactive menu and can install the profile and service itself. |
 | `lg-ultragear-dimming-fix.zip` | Extract first. Contains the same EXE, README, license and version file. It does not contain a prebuilt ICC profile. |
 | `lg-ultragear-dimming-fix.msi` | Installs the app in Program Files and adds a Start Menu shortcut. Does not apply a profile or install the service. Older releases, including 26.8, do not have an MSI. |
+
+Using a package manager? See the [package-manager guide](package-managers.md).
 
 ## MSI installation
 

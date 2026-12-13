@@ -1,0 +1,33 @@
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$tools = Split-Path -Parent $MyInvocation.MyCommand.Definition
+$native = (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment' -Name PROCESSOR_ARCHITECTURE).PROCESSOR_ARCHITECTURE
+if ($native -ne 'AMD64') { throw 'LG UltraGear Dimming Fix currently publishes a native Windows x64 MSI only.' }
+
+$packageId = 'lg-ultragear-dimming-fix'
+$msi = Join-Path ([IO.Path]::GetTempPath()) ("$packageId-" + [Guid]::NewGuid().ToString("N") + ".msi")
+try {
+    Get-ChocolateyWebFile -PackageName $packageId -FileFullPath $msi -Url '{{URL}}' -Checksum '{{SHA256}}' -ChecksumType 'sha256' | Out-Null
+    $installer = $database = $view = $row = $null
+    try {
+        $installer = New-Object -ComObject WindowsInstaller.Installer
+        $database = $installer.GetType().InvokeMember('OpenDatabase', 'InvokeMethod', $null, $installer, @($msi, 0))
+        $query = "SELECT Value FROM Property WHERE Property = 'ProductCode'"
+        $view = $database.GetType().InvokeMember('OpenView', 'InvokeMethod', $null, $database, @($query))
+        [void]$view.GetType().InvokeMember('Execute', 'InvokeMethod', $null, $view, $null)
+        $row = $view.GetType().InvokeMember('Fetch', 'InvokeMethod', $null, $view, $null)
+        if ($null -eq $row) { throw 'MSI ProductCode is missing.' }
+        $productCode = $row.GetType().InvokeMember('StringData', 'GetProperty', $null, $row, @(1))
+        if ($productCode -notmatch '^\{[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\}$') { throw 'Invalid MSI ProductCode.' }
+        [void]$view.GetType().InvokeMember('Close', 'InvokeMethod', $null, $view, $null)
+    } finally {
+        foreach ($object in @($row, $view, $database, $installer)) {
+            if ($null -ne $object) { [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($object) }
+        }
+    }
+    # Upgrades use the MSI's own MajorUpgrade; don't change any display, profile or service state.
+    Install-ChocolateyInstallPackage -PackageName $packageId -FileType 'msi' -File $msi -SilentArgs '/qn /norestart' -ValidExitCodes @(0,1641,3010)
+    Set-Content -LiteralPath (Join-Path $tools 'installed-msi-product-code.txt') -Value $productCode -Encoding ASCII
+} finally {
+    if (Test-Path -LiteralPath $msi) { Remove-Item -LiteralPath $msi -Force }
+}

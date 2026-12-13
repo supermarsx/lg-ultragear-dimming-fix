@@ -1,0 +1,19 @@
+{
+    "version": "26.9",
+    "description": "Windows utility to reapply an LG UltraGear monitor's brightness after idle or wake.",
+    "homepage": "https://github.com/supermarsx/lg-ultragear-dimming-fix",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/download/26.9/lg-ultragear-dimming-fix.exe",
+            "hash": "0a76cc43d30d7f7a36a6d53dbc203f18cfb30714d8aefdbd5ed0b0950f645195"
+        }
+    },
+    "bin": "lg-ultragear-dimming-fix.exe",
+    "shortcuts": [
+        [
+            "lg-ultragear-dimming-fix.exe",
+            "LG UltraGear Dimming Fix"
+        ]
+    ]
+}

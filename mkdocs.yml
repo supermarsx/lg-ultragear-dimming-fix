@@ -59,6 +59,7 @@ nav:
       - Why it helps: why.md
       - Compare solutions: comparison.md
       - Download & install: install.md
+      - Package managers: package-managers.md
       - Screenshots: screenshots.md
   - Guides:
       - Profiles & monitor controls: profiles.md

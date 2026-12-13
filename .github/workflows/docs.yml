@@ -2,26 +2,44 @@ name: Documentation
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'mkdocs.yml', '.github/docs-requirements.txt', '.github/workflows/docs.yml', 'readme.md']
+    paths: ['docs/**', 'packaging/chocolatey/**', 'packaging/winget/**', 'mkdocs.yml', '.github/docs-requirements.txt', '.github/workflows/docs.yml', 'readme.md']
   pull_request:
-    paths: ['docs/**', 'mkdocs.yml', '.github/docs-requirements.txt', '.github/workflows/docs.yml', 'readme.md']
+    paths: ['docs/**', 'packaging/chocolatey/**', 'packaging/winget/**', 'mkdocs.yml', '.github/docs-requirements.txt', '.github/workflows/docs.yml', 'readme.md']
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '43 */4 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: docs-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    docs-${{ github.ref }}${{ github.event_name == 'workflow_run' &&
+    (github.event.workflow_run.conclusion != 'success' ||
+     github.event.workflow_run.head_repository.full_name != github.repository ||
+     github.event.workflow_run.event != 'push') && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
     outputs:
       source: ${{ steps.pages.outputs.source }}
+      chocolatey_version: ${{ steps.chocolatey.outputs.version }}
+      chocolatey_digest: ${{ steps.chocolatey.outputs.digest }}
       artifact_name: ${{ steps.bundle.outputs.name }}
     steps:
       - uses: actions/checkout@v6
@@ -34,6 +52,30 @@ jobs:
           cache-dependency-path: .github/docs-requirements.txt
       - run: python -m pip install -r .github/docs-requirements.txt
       - run: zensical build --strict --clean
+      - run: python3 -m unittest discover -s packaging/chocolatey
+      - run: python3 -m unittest discover -s packaging/winget
+      - run: node --test packaging/winget/worker.test.mjs
+      - name: Stage project-owned WinGet metadata
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends msitools
+          python3 packaging/winget/publish.py --out site/package-feed/winget
+      - name: Stage project-owned Chocolatey feed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        id: chocolatey
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=site/package-feed/chocolatey
+          python3 packaging/chocolatey/publish.py --out "$out"
+          if [[ -f "$out/package.json" ]]; then
+            id=$(jq -er .id "$out/package.json")
+            version=$(jq -er .version "$out/package.json")
+            digest=$(sha256sum "$out/flat/$id/$version/$id.$version.nupkg" | cut -d' ' -f1)
+            printf 'version=%s\ndigest=%s\n' "$version" "$digest" >> "$GITHUB_OUTPUT"
+          fi
       - name: Name this attempt's artifact
         id: bundle
         run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
@@ -76,3 +118,20 @@ jobs:
         id: deploy
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
+
+  chocolatey-smoke:
+    needs: [build, deploy]
+    if: needs.build.outputs.chocolatey_version != ''
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify published Chocolatey install and uninstall
+        shell: pwsh
+        env:
+          PACKAGE_VERSION: ${{ needs.build.outputs.chocolatey_version }}
+          PACKAGE_DIGEST: ${{ needs.build.outputs.chocolatey_digest }}
+        run: |
+          ./packaging/chocolatey/test-published.ps1 -Version $env:PACKAGE_VERSION -PackageDigest $env:PACKAGE_DIGEST

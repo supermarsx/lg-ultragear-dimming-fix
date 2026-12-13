@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation, profiles, and troubleshooting
+    url: https://supermarsx.github.io/lg-ultragear-dimming-fix/
+    about: Read the guides and check common setup or display issues.
+  - name: Report a security vulnerability privately
+    url: https://github.com/supermarsx/lg-ultragear-dimming-fix/security/advisories/new
+    about: Please do not include vulnerability details in a public issue.

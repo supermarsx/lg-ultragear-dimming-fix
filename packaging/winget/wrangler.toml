@@ -1,0 +1,4 @@
+name = "lg-ultragear-dimming-fix-winget"
+main = "worker.mjs"
+compatibility_date = "2026-04-15"
+workers_dev = true

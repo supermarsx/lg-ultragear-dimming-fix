@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a problem with display detection, ICC profiles, installation, or the service.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [troubleshooting guide](https://supermarsx.github.io/lg-ultragear-dimming-fix/troubleshoot/) first. For a vulnerability, use [private reporting](https://github.com/supermarsx/lg-ultragear-dimming-fix/security/advisories/new) instead. Remove device serial numbers, usernames and other private details before posting.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Check the app header or run the EXE with --version.
+      placeholder: "e.g. 0.0.26.9"
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Windows build, monitor model, and connection
+      description: Include any dock or adapter, but not the unit's serial number.
+      placeholder: "e.g. Windows 11 24H2, LG 27GL850, DisplayPort through a dock"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Color mode when it happens
+      options:
+        - SDR
+        - HDR / Windows Advanced Color
+        - Both
+        - Not sure or not applicable
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: Install method and app mode
+      placeholder: "e.g. ZIP, profile only; or MSI, service enabled"
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the shortest steps that reproduce it and which displays are affected.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant diagnostics or screenshots
+      description: Include only the useful portion of detect, probe, or Service Diagnostics. Remove private details.
