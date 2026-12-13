@@ -4417,11 +4417,9 @@ fn action_set_ddc_brightness(opts: &Options) -> Result<(), Box<dyn std::error::E
                     },
                     info.current,
                     info.max,
-                    if info.max > 0 {
-                        info.current * 100 / info.max
-                    } else {
-                        0
-                    },
+                    (u64::from(info.current) * 100)
+                        .checked_div(u64::from(info.max))
+                        .unwrap_or(0),
                 ));
             }
         }
