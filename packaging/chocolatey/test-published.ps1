@@ -38,35 +38,11 @@ foreach ($n in 1..8) {
     }
 }
 $release = "https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/download/$tag"
-# GitHub serves release assets as attachments, which can return a byte array
-# in Invoke-WebRequest.Content even when the file contains text.
+# Decode the downloaded attachment explicitly rather than matching response bytes.
 $manifest = Join-Path $env:RUNNER_TEMP "$id.$Version.SHA256SUMS.txt"
 Invoke-WebRequest "$release/SHA256SUMS.txt" -OutFile $manifest -UseBasicParsing -TimeoutSec 20
 $checksums = Get-Content -LiteralPath $manifest -Raw -Encoding ASCII
-$hashRows = [Regex]::Matches($checksums, '(?m)^([a-fA-F0-9]{64})  lg-ultragear-dimming-fix[.]exe\r?
-
-try {
-    choco install $id --version="$Version" --source="$source" --yes --no-progress
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $installed -PathType Leaf) -or
-        -not (Test-Path -LiteralPath $shortcut -PathType Leaf)) {
-        throw 'Chocolatey did not install the expected MSI executable and Start Menu shortcut.'
-    }
-    if ((Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash -ine $appHash) { throw 'Installed executable hash mismatch.' }
-    $reported = (& $installed --version | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0 -or $reported -cne "$id 0.0.$tag") { throw "Unexpected installed version: $reported" }
-    if ((Test-Path -LiteralPath $state) -or (Get-Service -Name $service -ErrorAction SilentlyContinue)) { throw 'Unexpected app state or service.' }
-} finally {
-    if (Test-Path -LiteralPath $installed) {
-        choco uninstall $id --yes --no-progress
-        if ($LASTEXITCODE -ne 0) { throw 'Chocolatey uninstall failed.' }
-    }
-}
-if ((Test-Path -LiteralPath $installed) -or (Test-Path -LiteralPath $shortcut) -or
-    (Test-Path -LiteralPath $state) -or (Get-Service -Name $service -ErrorAction SilentlyContinue)) {
-    throw 'Chocolatey uninstall did not restore the clean runner.'
-}
-Write-Host "Verified hosted Chocolatey $id $Version, matching executable, and clean uninstall."
-)
+$hashRows = [Regex]::Matches($checksums, '(?m)^([a-fA-F0-9]{64})  lg-ultragear-dimming-fix[.]exe\r?$')
 if ($hashRows.Count -ne 1) { throw 'Expected exactly one checksum for the release executable.' }
 $appHash = $hashRows[0].Groups[1].Value
 
