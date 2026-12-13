@@ -26,3 +26,7 @@ zensical serve
 ```
 
 Open the local address printed by `serve`. Source lives in `docs/`; the navigation and theme are in `mkdocs.yml`.
+
+## Releases
+
+The app's Windows CI formats, lints, tests, type-checks and packages the native executable. On eligible `main` or `master` pushes it bumps `VERSION`, tags the commit and uploads the standalone EXE, ZIP and version file. Docs-only updates can use the `[skip release]` marker to keep the app release unchanged while the docs workflow runs independently.

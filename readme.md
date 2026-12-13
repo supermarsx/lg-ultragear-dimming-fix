@@ -5,7 +5,21 @@ A native Windows utility for reducing unwanted brightness shifts on LG UltraGear
 [![Download latest release](https://img.shields.io/badge/Download-Latest_release-6244A6?style=flat-square&logo=github)](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest)
 [![Documentation](https://img.shields.io/badge/Read-Documentation-6244A6?style=flat-square)](https://supermarsx.github.io/lg-ultragear-dimming-fix/)
 
+[![Downloads](https://img.shields.io/github/downloads/supermarsx/lg-ultragear-dimming-fix/total?style=flat-square)](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases)
+[![Stars](https://img.shields.io/github/stars/supermarsx/lg-ultragear-dimming-fix?style=flat-square)](https://github.com/supermarsx/lg-ultragear-dimming-fix/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6244A6?style=flat-square)](license.md)
+
 ## Quick Start
+
+Run in PowerShell on x64 Windows 10 or 11:
+
+```powershell
+irm https://raw.githubusercontent.com/supermarsx/lg-ultragear-dimming-fix/main/install.ps1 | iex
+```
+
+The [script](install.ps1) checks the released EXE's SHA-256 and opens the installer menu after a Windows elevation prompt. It does not choose an install mode for you.
+
+**Prefer to download it yourself?**
 
 1. On x64 Windows 10 or 11, [download the EXE](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.exe), or [download the ZIP](https://github.com/supermarsx/lg-ultragear-dimming-fix/releases/latest/download/lg-ultragear-dimming-fix.zip) and extract it first.
 2. Run the EXE and choose **Detect monitors**. If you have more than one display, confirm which one the tool matches.
@@ -17,7 +31,7 @@ A native Windows utility for reducing unwanted brightness shifts on LG UltraGear
 
 ## Why it helps
 
-Some displays change brightness even when the room lighting and your brightness setting stay the same. That's distracting when reading, writing, or switching between windows. A tuned ICC profile can make those shifts less noticeable, especially in SDR. It doesn't flash firmware or guarantee that every dimming mechanism will stop.
+Some displays change brightness even when the room lighting and your brightness setting stay the same. That's distracting when reading, writing, or switching between windows. A tuned ICC profile can make those shifts less noticeable, especially in SDR. It doesn't flash firmware or guarantee that every dimming mechanism will stop. [Why dimming happens and how to compare →](docs/why.md)
 
 ## Common CLI commands
 
@@ -48,7 +62,7 @@ If you already have an `.icc` or `.icm` file, open **Color Management** (`colorc
 
 The app generates or imports an ICC profile and associates it with the matching Windows display. The optional service reapplies it after display or session events such as reconnects and unlock. **DDC/CI Studio** controls monitor settings directly; it is separate from applying an ICC profile.
 
-[Profiles, presets and monitor controls →](docs/profiles.md)
+[Profiles, presets and monitor controls →](docs/profiles.md) · [Technical overview →](docs/architecture.md)
 
 </details>
 
@@ -97,7 +111,7 @@ The current release has a self-installing EXE and a ZIP, not a separate MSI. You
 
 ## Project links
 
-[Build from source](docs/build.md) · [Report an issue](https://github.com/supermarsx/lg-ultragear-dimming-fix/issues) · [MIT license](license.md)
+[Build from source](docs/build.md) · [Full FAQ and history](docs/faq.md) · [Report an issue](https://github.com/supermarsx/lg-ultragear-dimming-fix/issues) · [MIT license](license.md)
 
 <details>
 <summary><strong>Earlier versions and credits</strong></summary>

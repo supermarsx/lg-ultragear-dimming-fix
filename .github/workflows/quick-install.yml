@@ -1,0 +1,54 @@
+name: Quick install smoke test
+on:
+  push:
+    branches: [main]
+    paths: ['install.ps1', '.github/workflows/quick-install.yml']
+  pull_request:
+    paths: ['install.ps1', '.github/workflows/quick-install.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the released download and intercept the installer launch
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:LG_BOOTSTRAP_TEST_LAUNCH = ''
+          function Start-Process {
+            param([string]$FilePath, [string]$WorkingDirectory, [string]$Verb, [switch]$Wait)
+            if ($Verb -ne 'RunAs' -or -not $Wait -or
+                (Split-Path -Parent $FilePath) -ne $WorkingDirectory -or
+                -not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
+              throw 'The verified EXE was not passed to the expected launch path.'
+            }
+            $env:LG_BOOTSTRAP_TEST_LAUNCH = $FilePath
+            Write-Host 'Verified EXE reached launch; no program or display changes performed in CI.'
+          }
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          if (-not $env:LG_BOOTSTRAP_TEST_LAUNCH) { throw 'Expected to reach installer launch.' }
+          if (Test-Path -LiteralPath (Split-Path -Parent $env:LG_BOOTSTRAP_TEST_LAUNCH)) {
+            throw 'Temporary installer files were not cleaned up.'
+          }
+
+          $env:LG_BOOTSTRAP_TEST_LAUNCH = ''
+          function Get-FileHash {
+            param([string]$LiteralPath, [string]$Algorithm)
+            [pscustomobject]@{ Hash = '0' * 64 }
+          }
+          $rejected = $false
+          try { Get-Content -Raw install.ps1 | Invoke-Expression } catch {
+            if ($_ -notlike '*did not match the published size and SHA-256*') { throw }
+            $rejected = $true
+          }
+          if (-not $rejected -or $env:LG_BOOTSTRAP_TEST_LAUNCH) {
+            throw 'An unexpected digest was not rejected before launch.'
+          }

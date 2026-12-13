@@ -44,8 +44,12 @@ extra_css:
   - assets/docs.css
 nav:
   - Overview: index.md
+  - Why it helps: why.md
   - Download & install: install.md
   - CLI reference: cli.md
   - Profiles & monitor controls: profiles.md
+  - Configuration reference: configuration.md
+  - How it works: architecture.md
   - Troubleshooting & rollback: troubleshoot.md
+  - FAQ & earlier versions: faq.md
   - Build from source: build.md

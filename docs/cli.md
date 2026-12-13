@@ -85,3 +85,26 @@ Use `ddc list` and `ddc map` before making any change. Unlike ICC profile comman
 | Reset settings | `reset-brightness-contrast`, `reset-color` |
 
 Target the intended display with `--pattern` where `--help` lists it. VCP codes are hexadecimal; the value argument for a write is numeric. Support varies by monitor and connection. See [monitor controls](profiles.md#direct-monitor-controls) before using writes or resets.
+
+## ICC recipes
+
+Generate examples to new files before applying them. The steps below don't change the active display profile:
+
+```powershell
+.\lg-ultragear-dimming-fix.exe icc optimize --tuning-preset anti_dim_balanced --output .\balanced.icm
+.\lg-ultragear-dimming-fix.exe icc optimize --tuning-preset reader_balanced --luminance 160 --output .\reader.icm
+.\lg-ultragear-dimming-fix.exe icc optimize --tuning-preset color_ycbcr444 --output .\ycbcr-style.icm
+.\lg-ultragear-dimming-fix.exe icc optimize --tuning-preset unyellow_aggressive --output .\cooler-white.icm
+.\lg-ultragear-dimming-fix.exe icc optimize --tuning-preset anti_fade_punch --output .\contrast.icm
+```
+
+Only add `--apply` when you want to affect a real display. Target it with a pattern you already checked using `detect`. Only add `--save-config` if you want to persist the overrides.
+
+To validate or convert an existing profile without touching the original:
+
+```powershell
+.\lg-ultragear-dimming-fix.exe icc validate --input .\input.icc --detailed
+.\lg-ultragear-dimming-fix.exe icc inspect --input .\input.icc --detailed
+.\lg-ultragear-dimming-fix.exe icc normalize --input .\input.icc --output .\normalized.icc
+.\lg-ultragear-dimming-fix.exe icc import-i1 --input .\i1-export.icc --output .\imported.icc
+```

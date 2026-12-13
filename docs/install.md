@@ -11,6 +11,14 @@ Use x64 Windows 10 or 11. The current release is an x86-64 build. The downloads 
 | `lg-ultragear-dimming-fix.zip` | Extract first. Contains the same EXE, README, license and version file. It does not contain a prebuilt ICC profile. |
 | MSI / separate Setup EXE | Not provided by the current release. The legacy scripts aren't needed. |
 
+## PowerShell quick start
+
+If you want the one-liner, run the following in PowerShell. It executes the [project's downloader script](https://github.com/supermarsx/lg-ultragear-dimming-fix/blob/main/install.ps1), verifies the EXE against GitHub's published release digest, and shows the normal installer menu after UAC. It does not silently install the service. Manual downloads above use the same release and remain available if you prefer not to run a script from the web.
+
+```powershell
+irm https://raw.githubusercontent.com/supermarsx/lg-ultragear-dimming-fix/main/install.ps1 | iex
+```
+
 ## Interactive installation
 
 1. Note the monitor's existing default profile in **Color Management** (`colorcpl`) so you can restore it later.
