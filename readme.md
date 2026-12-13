@@ -113,6 +113,9 @@ The current release has a self-installing EXE and a ZIP, not a separate MSI. You
 
 [Build from source](docs/build.md) · [Full FAQ and history](docs/faq.md) · [Report an issue](https://github.com/supermarsx/lg-ultragear-dimming-fix/issues) · [MIT license](license.md)
 
+
+[Contributing](contributing.md) · [Code of conduct](code_of_conduct.md) · [Security policy](security.md)
+
 <details>
 <summary><strong>Earlier versions and credits</strong></summary>
 
